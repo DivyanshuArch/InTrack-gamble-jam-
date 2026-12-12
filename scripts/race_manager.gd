@@ -61,6 +61,10 @@ func _ready() -> void:
 	var race_hud := get_node_or_null("../RaceHUD")
 	if race_hud and race_hud is CanvasLayer:
 		(race_hud as CanvasLayer).layer = 20
+		for grp_name in ["TimeGroup", "LimitGroup", "CpGroup"]:
+			var grp := race_hud.get_node_or_null("Margin/TopCenter/" + grp_name) as BoxContainer
+			if grp:
+				grp.add_theme_constant_override("separation", 6)
 
 	var level_root := get_node_or_null("../PixelViewportContainer/PixelViewport/Level")
 	if level_root:

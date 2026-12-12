@@ -147,7 +147,7 @@ func _refresh_mini_lb() -> void:
 	_lb_track_lbl.text = info["name"]
 	_lb_status.text = "LOADING..."
 	_lb_status.visible = true
-	_lb_req = LeaderboardClient.fetch_scores(self, info["id"], func(ok: bool, entries: Array) -> void:
+	_lb_req = LeaderboardClient.fetch_scores(self, info["id"], func(ok: bool, entries: Array, player_rank: int, total: int) -> void:
 		_lb_req = null
 		if not is_inside_tree():
 			return
@@ -163,17 +163,28 @@ func _refresh_mini_lb() -> void:
 			return
 		_lb_status.visible = false
 		var font := ResourceLoader.load("res://assets/fonts/NimbusSansNarrow-BoldOblique.otf") as Font
+		var me := LeaderboardClient.get_player_name().to_lower()
 		var limit := mini(5, entries.size())
 		for i in limit:
 			var e: Dictionary = entries[i]
+			var e_name := String(e.get("name", "PLAYER"))
+			var is_me := e_name.strip_edges().to_lower() == me
 			var lbl := Label.new()
 			lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			lbl.text = "%d. %s  %.2f S" % [i + 1, String(e.get("name", "PLAYER")), float(e.get("time", 0.0))]
+			lbl.text = "%d. %s  %.2f S" % [i + 1, e_name, float(e.get("time", 0.0))]
 			if font:
 				lbl.add_theme_font_override("font", font)
 			lbl.add_theme_font_size_override("font_size", 18)
-			lbl.add_theme_color_override("font_color", Color(1, 1, 1, 0.88 if i == 0 else 0.6))
+			lbl.add_theme_color_override("font_color", Color(1, 1, 1, 1.0 if is_me else (0.88 if i == 0 else 0.6)))
 			_lb_rows.add_child(lbl)
+		var rank_lbl := Label.new()
+		rank_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		rank_lbl.text = ("YOU: #%d / %d" % [player_rank, total]) if player_rank > 0 else "YOU: UNRANKED"
+		if font:
+			rank_lbl.add_theme_font_override("font", font)
+		rank_lbl.add_theme_font_size_override("font_size", 17)
+		rank_lbl.add_theme_color_override("font_color", Color(1, 1, 1, 0.9))
+		_lb_rows.add_child(rank_lbl)
 	)
 
 

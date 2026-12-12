@@ -60,8 +60,7 @@ label_settings = SubResource("LabelSettings_title")
 horizontal_alignment = 1
 
 [node name="Sub" type="Label" parent="Center" unique_id=1163561203]
-layout_mode = 2
 visible = false
-text = ""
+layout_mode = 2
 label_settings = SubResource("LabelSettings_sub")
 horizontal_alignment = 1

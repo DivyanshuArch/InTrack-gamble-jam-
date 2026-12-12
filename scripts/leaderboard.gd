@@ -72,15 +72,15 @@ func _load_current_track() -> void:
 	status_label.visible = true
 
 	var track_id: String = info["id"]
-	_active_req = LeaderboardClient.fetch_scores(self, track_id, func(ok: bool, entries: Array) -> void:
+	_active_req = LeaderboardClient.fetch_scores(self, track_id, func(ok: bool, entries: Array, player_rank: int, total: int) -> void:
 		_active_req = null
 		if not is_inside_tree():
 			return
-		_render_entries(ok, entries)
+		_render_entries(ok, entries, player_rank, total)
 	)
 
 
-func _render_entries(ok: bool, entries: Array) -> void:
+func _render_entries(ok: bool, entries: Array, player_rank: int, total: int) -> void:
 	for ch in rows_box.get_children():
 		ch.queue_free()
 
@@ -96,15 +96,26 @@ func _render_entries(ok: bool, entries: Array) -> void:
 
 	status_label.visible = false
 	var font := ResourceLoader.load("res://assets/fonts/NimbusSansNarrow-BoldOblique.otf") as Font
+	var me := LeaderboardClient.get_player_name().to_lower()
 	for i in entries.size():
 		var e: Dictionary = entries[i]
+		var e_name := String(e.get("name", "PLAYER"))
+		var is_me := e_name.strip_edges().to_lower() == me
 		var lbl := Label.new()
-		lbl.text = "%d.   %s   -   %.2f S" % [i + 1, String(e.get("name", "PLAYER")), float(e.get("time", 0.0))]
+		lbl.text = "%d.   %s   -   %.2f S" % [i + 1, e_name, float(e.get("time", 0.0))]
 		if font:
 			lbl.add_theme_font_override("font", font)
 		lbl.add_theme_font_size_override("font_size", 24)
-		lbl.add_theme_color_override("font_color", Color(1, 1, 1, 0.92 if i == 0 else 0.72))
+		lbl.add_theme_color_override("font_color", Color(1, 1, 1, 1.0 if is_me else (0.9 if i == 0 else 0.65)))
 		rows_box.add_child(lbl)
+
+	var rank_lbl := Label.new()
+	rank_lbl.text = ("YOU: #%d / %d" % [player_rank, total]) if player_rank > 0 else "YOU: UNRANKED"
+	if font:
+		rank_lbl.add_theme_font_override("font", font)
+	rank_lbl.add_theme_font_size_override("font_size", 22)
+	rank_lbl.add_theme_color_override("font_color", Color(1, 1, 1, 0.92))
+	rows_box.add_child(rank_lbl)
 
 
 func _on_back() -> void:

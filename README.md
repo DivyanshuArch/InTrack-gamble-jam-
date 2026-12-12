@@ -1,6 +1,6 @@
 # InTrack
 
-Arcade stunt racing game built in Godot 4.7 with Jolt Physics. Chain manual gear shifts with the mouse, push into Boost 11 without overheating your wheels, race against an adaptive ghost opponent, and climb the online track leaderboard.
+Arcade stunt racing game built in Godot 4.7. Chain manual gear shifts with the mouse, push into Boost 11 without overheating your wheels, race against an adaptive ghost opponent, and climb the online track leaderboard.
 
 ## Controls
 

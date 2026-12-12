@@ -24,6 +24,17 @@ AudioManager="*res://scripts/audio_manager.gd"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[file_customization]
+
+folder_colors={
+"res://assets/": "blue",
+"res://export/": "red",
+"res://prefab/": "teal",
+"res://scens/": "green",
+"res://scripts/": "green",
+"res://tracks/": "purple"
+}
+
 [physics]
 
 common/physics_ticks_per_second=120

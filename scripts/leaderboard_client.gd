@@ -77,23 +77,23 @@ static func submit_score(parent: Node, track_id: String, elapsed: float) -> void
 	if API_URL.is_empty() or not parent or track_id.is_empty() or elapsed <= 0.0:
 		return
 	var req := HTTPRequest.new()
-	req.timeout = 8.0
+	req.timeout = 10.0
 	parent.add_child(req)
 	req.request_completed.connect(func(_result: int, _code: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
 		req.queue_free()
 	)
-	var payload := JSON.stringify({
-		"track": track_id,
-		"name": get_player_name(),
-		"time": snappedf(elapsed, 0.01),
-	})
-	var headers := PackedStringArray(["Content-Type: application/json"])
-	req.request(API_URL, headers, HTTPClient.METHOD_POST, payload)
+	var url := "%s?action=submit&track=%s&name=%s&time=%.2f" % [
+		API_URL,
+		track_id.uri_encode(),
+		get_player_name().uri_encode(),
+		elapsed,
+	]
+	req.request(url)
 
 
 static func fetch_scores(parent: Node, track_id: String, on_done: Callable) -> HTTPRequest:
 	if API_URL.is_empty() or not parent:
-		on_done.call(false, [])
+		on_done.call(false, [], -1, 0)
 		return null
 	var req := HTTPRequest.new()
 	req.timeout = 10.0
@@ -101,14 +101,27 @@ static func fetch_scores(parent: Node, track_id: String, on_done: Callable) -> H
 	req.request_completed.connect(func(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 		req.queue_free()
 		if result != HTTPRequest.RESULT_SUCCESS or code < 200 or code >= 300:
-			on_done.call(false, [])
+			on_done.call(false, [], -1, 0)
 			return
 		var parsed = JSON.parse_string(body.get_string_from_utf8())
 		if parsed is Dictionary and parsed.get("ok", false) and parsed.get("entries") is Array:
-			on_done.call(true, parsed["entries"])
+			var entries: Array = parsed["entries"]
+			var rank := int(parsed.get("player_rank", -1))
+			var total := int(parsed.get("total", entries.size()))
+			if rank <= 0:
+				var me := get_player_name().to_lower()
+				for i in entries.size():
+					if entries[i] is Dictionary and String(entries[i].get("name", "")).strip_edges().to_lower() == me:
+						rank = i + 1
+						break
+			on_done.call(true, entries, rank, total)
 		else:
-			on_done.call(false, [])
+			on_done.call(false, [], -1, 0)
 	)
-	var url := "%s?track=%s&limit=10" % [API_URL, track_id.uri_encode()]
+	var url := "%s?track=%s&player=%s&limit=10" % [
+		API_URL,
+		track_id.uri_encode(),
+		get_player_name().uri_encode(),
+	]
 	req.request(url)
 	return req

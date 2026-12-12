@@ -37,14 +37,6 @@ shadow_size = 8
 shadow_color = Color(0, 0, 0, 0.5)
 shadow_offset = Vector2(3, 4)
 
-[sub_resource type="LabelSettings" id="LabelSettings_sub"]
-font = ExtResource("2_font")
-font_size = 22
-font_color = Color(1, 1, 1, 0.52)
-shadow_size = 4
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_offset = Vector2(1, 2)
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_hint"]
@@ -143,17 +135,6 @@ layout_mode = 2
 text = "INTRACK"
 label_settings = SubResource("LabelSettings_title")
 
-[node name="TagMargin" type="MarginContainer" parent="Margin/TitleBlock/TitleRow" unique_id=1855796099]
-visible = false
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_constants/margin_top = 14
-
-[node name="Tag" type="Label" parent="Margin/TitleBlock/TitleRow/TagMargin" unique_id=476630434]
-visible = false
-layout_mode = 2
-label_settings = SubResource("LabelSettings_sub")
-
 [node name="MenuButtons" type="VBoxContainer" parent="Margin" unique_id=156441659]
 layout_mode = 2
 size_flags_horizontal = 0
@@ -231,9 +212,8 @@ flat = true
 alignment = 0
 
 [node name="ControlsHint" type="Label" parent="Margin" unique_id=881818164]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
-text = "WASD DRIVE   /   E OVERDRIVE   /   T AUTO"
+text = "WASD-DRIVE   /   R - RELOAD"
 label_settings = SubResource("LabelSettings_hint")
