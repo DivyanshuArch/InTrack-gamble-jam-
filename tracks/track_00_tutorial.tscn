@@ -1,0 +1,357 @@
+[gd_scene format=3 uid="uid://c2jdt28v4m5jq"]
+
+[ext_resource type="Script" uid="uid://bews1i1u4oxf4" path="res://scripts/race_manager.gd" id="1_p6neo"]
+[ext_resource type="FontFile" uid="uid://bm71i4i3ab1d7" path="res://assets/fonts/NimbusSansNarrow-BoldOblique.otf" id="2_0o2bp"]
+[ext_resource type="PackedScene" uid="uid://cj3qeue5c5nx2" path="res://scens/mini_truck.tscn" id="3_0o2bp"]
+[ext_resource type="PackedScene" uid="uid://dsu8e4dvdjxq3" path="res://prefab/track_narrow_straight_bump_up_2.tscn" id="ext_bump"]
+[ext_resource type="PackedScene" uid="uid://vmixg74oopbg" path="res://prefab/track_narrow_corner_small_ramp_2.tscn" id="ext_corner_ramp"]
+[ext_resource type="PackedScene" uid="uid://7cabxgi8khpg" path="res://prefab/track_narrow_looping_2.tscn" id="ext_loop"]
+[ext_resource type="PackedScene" uid="uid://bwa8241ktr5v5" path="res://prefab/track_narrow_straight_2.tscn" id="ext_straight"]
+[ext_resource type="Script" uid="uid://t5rn6jv34olj" path="res://scripts/tutorial_track.gd" id="ext_tutorial"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_swcoc"]
+font = ExtResource("2_0o2bp")
+font_size = 18
+font_color = Color(1, 1, 1, 0.58)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_st6nt"]
+font = ExtResource("2_0o2bp")
+font_size = 44
+font_color = Color(1, 1, 1, 0.96)
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.48)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s1ub6"]
+font = ExtResource("2_0o2bp")
+font_size = 44
+font_color = Color(1, 1, 1, 0.48)
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ed8ib"]
+font = ExtResource("2_0o2bp")
+font_size = 64
+font_color = Color(1, 1, 1, 0.98)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_offset = Vector2(3, 4)
+
+[sub_resource type="Environment" id="Environment_swcoc"]
+background_mode = 1
+background_color = Color(0.06, 0.055, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.39, 0.52, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.45
+glow_strength = 0.85
+glow_hdr_threshold = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cp"]
+size = Vector3(9, 4, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w08bl"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bpkm7"]
+size = Vector3(6.8476563, 4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tut"]
+size = Vector3(9, 4, 3)
+
+[node name="track_tamplet" type="Node3D" unique_id=755635005]
+
+[node name="RaceManager" type="Node" parent="." unique_id=1742404387]
+script = ExtResource("1_p6neo")
+time_limit = 90.0
+truck_path = NodePath("../PixelViewportContainer/PixelViewport/mini_truck")
+checkpoints_path = NodePath("../PixelViewportContainer/PixelViewport/Checkpoints")
+
+[node name="RaceHUD" type="CanvasLayer" parent="." unique_id=2028401303]
+layer = 2
+
+[node name="Margin" type="MarginContainer" parent="RaceHUD" unique_id=163739532]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="TopCenter" type="HBoxContainer" parent="RaceHUD/Margin" unique_id=155907761]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 28
+
+[node name="TimeGroup" type="VBoxContainer" parent="RaceHUD/Margin/TopCenter" unique_id=489019946]
+layout_mode = 2
+theme_override_constants/separation = -8
+
+[node name="TimeHdr" type="Label" parent="RaceHUD/Margin/TopCenter/TimeGroup" unique_id=544110489]
+layout_mode = 2
+text = "TIME"
+label_settings = SubResource("LabelSettings_swcoc")
+
+[node name="TimeValue" type="Label" parent="RaceHUD/Margin/TopCenter/TimeGroup" unique_id=222733107]
+layout_mode = 2
+text = "0.0"
+label_settings = SubResource("LabelSettings_st6nt")
+
+[node name="LimitGroup" type="VBoxContainer" parent="RaceHUD/Margin/TopCenter" unique_id=339634392]
+layout_mode = 2
+theme_override_constants/separation = -8
+
+[node name="LimitHdr" type="Label" parent="RaceHUD/Margin/TopCenter/LimitGroup" unique_id=510556824]
+layout_mode = 2
+text = "LIMIT"
+label_settings = SubResource("LabelSettings_swcoc")
+
+[node name="LimitValue" type="Label" parent="RaceHUD/Margin/TopCenter/LimitGroup" unique_id=1038846992]
+layout_mode = 2
+text = "45.0"
+label_settings = SubResource("LabelSettings_s1ub6")
+
+[node name="CpGroup" type="VBoxContainer" parent="RaceHUD/Margin/TopCenter" unique_id=1173223034]
+layout_mode = 2
+theme_override_constants/separation = -8
+
+[node name="CpHdr" type="Label" parent="RaceHUD/Margin/TopCenter/CpGroup" unique_id=63395356]
+layout_mode = 2
+text = "CP"
+label_settings = SubResource("LabelSettings_swcoc")
+
+[node name="CpValues" type="HBoxContainer" parent="RaceHUD/Margin/TopCenter/CpGroup" unique_id=1850193280]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="CpValue" type="Label" parent="RaceHUD/Margin/TopCenter/CpGroup/CpValues" unique_id=843078926]
+layout_mode = 2
+text = "1"
+label_settings = SubResource("LabelSettings_st6nt")
+
+[node name="CpSlash" type="Label" parent="RaceHUD/Margin/TopCenter/CpGroup/CpValues" unique_id=1178751167]
+layout_mode = 2
+text = "/"
+label_settings = SubResource("LabelSettings_s1ub6")
+
+[node name="CpMax" type="Label" parent="RaceHUD/Margin/TopCenter/CpGroup/CpValues" unique_id=1613009603]
+layout_mode = 2
+text = "3"
+label_settings = SubResource("LabelSettings_st6nt")
+
+[node name="PreviewHint" type="Label" parent="RaceHUD/Margin" unique_id=1925627332]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "COURSE PREVIEW   /   SPACE TO SKIP"
+label_settings = SubResource("LabelSettings_swcoc")
+
+[node name="ResultScreen" type="Control" parent="RaceHUD" unique_id=717611632]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Backdrop" type="ColorRect" parent="RaceHUD/ResultScreen" unique_id=662203263]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.04, 0.05, 0.48)
+
+[node name="Center" type="VBoxContainer" parent="RaceHUD/ResultScreen" unique_id=1411521885]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -70.0
+offset_right = 160.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="ResultTitle" type="Label" parent="RaceHUD/ResultScreen/Center" unique_id=1315987992]
+layout_mode = 2
+text = "FINISH"
+label_settings = SubResource("LabelSettings_ed8ib")
+horizontal_alignment = 1
+
+[node name="ResultTime" type="Label" parent="RaceHUD/ResultScreen/Center" unique_id=1177432525]
+layout_mode = 2
+text = "0.00 S"
+label_settings = SubResource("LabelSettings_st6nt")
+horizontal_alignment = 1
+
+[node name="ResultBest" type="Label" parent="RaceHUD/ResultScreen/Center" unique_id=357802742]
+layout_mode = 2
+text = "BEST 0.00 S"
+label_settings = SubResource("LabelSettings_swcoc")
+horizontal_alignment = 1
+
+[node name="RestartHint" type="Label" parent="RaceHUD/ResultScreen/Center" unique_id=115362551]
+layout_mode = 2
+text = "PRESS R TO RESTART"
+label_settings = SubResource("LabelSettings_swcoc")
+horizontal_alignment = 1
+
+[node name="PixelViewportContainer" type="SubViewportContainer" parent="." unique_id=2103687162]
+texture_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 1
+
+[node name="PixelViewport" type="SubViewport" parent="PixelViewportContainer" unique_id=1888893535]
+handle_input_locally = false
+audio_listener_enable_3d = true
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="PixelViewportContainer/PixelViewport" unique_id=627856938]
+environment = SubResource("Environment_swcoc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="PixelViewportContainer/PixelViewport" unique_id=1504635241]
+transform = Transform3D(-0.77194154, -0.48800927, 0.40952173, -0.17496595, 0.7805997, 0.60004246, -0.6100344, 0.3917991, -0.68746126, 0, 30, 0)
+light_color = Color(0.92, 0.88, 0.82, 1)
+light_energy = 0.85
+light_specular = 0.0
+shadow_enabled = true
+shadow_blur = 1.5
+
+[node name="mini_truck" parent="PixelViewportContainer/PixelViewport" unique_id=803422879 instance=ExtResource("3_0o2bp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -2)
+
+[node name="tracks" type="Node3D" parent="PixelViewportContainer/PixelViewport" unique_id=529741652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+
+[node name="Straight1" parent="PixelViewportContainer/PixelViewport/tracks" unique_id=1067147485 instance=ExtResource("ext_straight")]
+transform = Transform3D(8, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, -16)
+
+[node name="Straight2" parent="PixelViewportContainer/PixelViewport/tracks" unique_id=1384986165 instance=ExtResource("ext_straight")]
+transform = Transform3D(8, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, -32)
+
+[node name="Bump1" parent="PixelViewportContainer/PixelViewport/tracks" unique_id=122136793 instance=ExtResource("ext_bump")]
+transform = Transform3D(8, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, -48)
+
+[node name="Straight3" parent="PixelViewportContainer/PixelViewport/tracks" unique_id=1545077945 instance=ExtResource("ext_straight")]
+transform = Transform3D(8, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, -64)
+
+[node name="Loop1" parent="PixelViewportContainer/PixelViewport/tracks" unique_id=1286623289 instance=ExtResource("ext_loop")]
+transform = Transform3D(-8, 0, 0, 0, 4, 0, 0, 0, -4, 0, 0, -64)
+
+[node name="Straight4" parent="PixelViewportContainer/PixelViewport/tracks" unique_id=1174219028 instance=ExtResource("ext_straight")]
+transform = Transform3D(8, 0, 0, 0, 4, 0, 0, 0, 4, 8, 0, -80)
+
+[node name="CornerRamp1" parent="PixelViewportContainer/PixelViewport/tracks" unique_id=829693482 instance=ExtResource("ext_corner_ramp")]
+transform = Transform3D(-8, 0, 0, 0, 4, 0, 0, 0, -8, 8, 0, -80)
+
+[node name="LandingStraight1" parent="PixelViewportContainer/PixelViewport/tracks" unique_id=315500261 instance=ExtResource("ext_straight")]
+transform = Transform3D(0, 0, 4, 0, 4, 0, -8, 0, 0, 24, 4, -96)
+
+[node name="Checkpoints" type="Node3D" parent="PixelViewportContainer/PixelViewport" unique_id=755663893]
+
+[node name="Checkpoint1" type="Area3D" parent="PixelViewportContainer/PixelViewport/Checkpoints" unique_id=400819074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -36)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixelViewportContainer/PixelViewport/Checkpoints/Checkpoint1" unique_id=302552545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_cp")
+
+[node name="PadMesh" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/Checkpoints/Checkpoint1" unique_id=1466852215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.111328125, 1.2908764, 0)
+material_override = SubResource("StandardMaterial3D_w08bl")
+mesh = SubResource("BoxMesh_bpkm7")
+
+[node name="Checkpoint2" type="Area3D" parent="PixelViewportContainer/PixelViewport/Checkpoints" unique_id=776351569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, -76)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixelViewportContainer/PixelViewport/Checkpoints/Checkpoint2" unique_id=569449244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_cp")
+
+[node name="PadMesh" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/Checkpoints/Checkpoint2" unique_id=1165847551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.111328125, 1.2908764, 0)
+material_override = SubResource("StandardMaterial3D_w08bl")
+mesh = SubResource("BoxMesh_bpkm7")
+
+[node name="Checkpoint3" type="Area3D" parent="PixelViewportContainer/PixelViewport/Checkpoints" unique_id=1826321235]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 34, 4.5, -96)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixelViewportContainer/PixelViewport/Checkpoints/Checkpoint3" unique_id=1257746305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_cp")
+
+[node name="PadMesh" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/Checkpoints/Checkpoint3" unique_id=1623471144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.111328125, 1.2908764, 0)
+material_override = SubResource("StandardMaterial3D_w08bl")
+mesh = SubResource("BoxMesh_bpkm7")
+
+[node name="TutorialZones" type="Node3D" parent="PixelViewportContainer/PixelViewport" unique_id=50081541]
+
+[node name="Zone0" type="Area3D" parent="PixelViewportContainer/PixelViewport/TutorialZones" unique_id=2131742688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixelViewportContainer/PixelViewport/TutorialZones/Zone0" unique_id=396354594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_tut")
+
+[node name="Zone1" type="Area3D" parent="PixelViewportContainer/PixelViewport/TutorialZones" unique_id=1896987487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -24)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixelViewportContainer/PixelViewport/TutorialZones/Zone1" unique_id=1626501650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_tut")
+
+[node name="Zone2" type="Area3D" parent="PixelViewportContainer/PixelViewport/TutorialZones" unique_id=690952024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -42)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixelViewportContainer/PixelViewport/TutorialZones/Zone2" unique_id=1773520975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_tut")
+
+[node name="Zone3" type="Area3D" parent="PixelViewportContainer/PixelViewport/TutorialZones" unique_id=2004640874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -56)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixelViewportContainer/PixelViewport/TutorialZones/Zone3" unique_id=213036546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_tut")
+
+[node name="Zone4" type="Area3D" parent="PixelViewportContainer/PixelViewport/TutorialZones" unique_id=29099232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, -70)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PixelViewportContainer/PixelViewport/TutorialZones/Zone4" unique_id=1897485871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_tut")
+
+[node name="TutorialHUD" type="CanvasLayer" parent="." unique_id=1388207151]
+script = ExtResource("ext_tutorial")
+truck_path = NodePath("../PixelViewportContainer/PixelViewport/mini_truck")
+zones_path = NodePath("../PixelViewportContainer/PixelViewport/TutorialZones")

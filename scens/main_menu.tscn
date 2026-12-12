@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://ov0syom7x433"]
+
+[ext_resource type="Script" uid="uid://ou7immnenbwa" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="FontFile" uid="uid://bm71i4i3ab1d7" path="res://assets/fonts/NimbusSansNarrow-BoldOblique.otf" id="2_font"]
+[ext_resource type="PackedScene" uid="uid://btuilxro0grlk" path="res://assets/kenney_toy-car-kit/Models/GLB format/vehicle-drag-racer.glb" id="3_car"]
+[ext_resource type="PackedScene" uid="uid://bwa8241ktr5v5" path="res://prefab/track_narrow_straight_2.tscn" id="4_p1p3w"]
+[ext_resource type="Shader" uid="uid://j0x1qlwvh7yw" path="res://assets/shaders/camera_look.gdshader" id="5_66qs6"]
+[ext_resource type="PackedScene" uid="uid://7cabxgi8khpg" path="res://prefab/track_narrow_looping_2.tscn" id="5_f3wak"]
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 1
+background_color = Color(0.06, 0.055, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.39, 0.52, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_svvd4"]
+shader = ExtResource("5_66qs6")
+shader_parameter/brightness = 1.0
+shader_parameter/contrast = 1.0
+shader_parameter/saturation = 1.0
+shader_parameter/warmth = 0.0
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/tint_strength = 0.0
+shader_parameter/vignette_strength = 1.0
+shader_parameter/vignette_softness = 0.60000002524012
+shader_parameter/grain_amount = 0.0
+shader_parameter/chromatic_aberration = 0.0
+shader_parameter/posterize_levels = 0.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("2_font")
+font_size = 86
+font_color = Color(1, 1, 1, 0.96)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(3, 4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub"]
+font = ExtResource("2_font")
+font_size = 22
+font_color = Color(1, 1, 1, 0.52)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font = ExtResource("2_font")
+font_size = 18
+font_color = Color(1, 1, 1, 0.45)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_offset = Vector2(1, 2)
+
+[node name="MainMenu" type="Control" unique_id=1119151928]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="MenuViewportContainer" type="SubViewportContainer" parent="." unique_id=480216958]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="MenuViewport" type="SubViewport" parent="MenuViewportContainer" unique_id=536737858]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="MenuViewportContainer/MenuViewport" unique_id=1766698557]
+environment = SubResource("Environment_menu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MenuViewportContainer/MenuViewport" unique_id=754141788]
+transform = Transform3D(0.89812165, 0.38101447, -0.21955833, -0.17992808, 0.77397305, 0.6071177, 0.40125284, -0.5057608, 0.7636771, 0, 12, 1)
+light_color = Color(0.95, 0.9, 0.84, 1)
+light_energy = 0.95
+light_specular = 0.0
+shadow_enabled = true
+
+[node name="Turntable" type="Node3D" parent="MenuViewportContainer/MenuViewport" unique_id=959277350]
+transform = Transform3D(1.2695789e-05, 0, 0.99997795, 0, 1, 0, -0.99997795, 0, 1.2695789e-05, 0.58235574, 0, 2.4771109)
+
+[node name="CarModel" parent="MenuViewportContainer/MenuViewport/Turntable" unique_id=1792077845 instance=ExtResource("3_car")]
+transform = Transform3D(1.0999999, 0, 1.9052559, 0, 2.2, 0, -1.9052559, 0, 1.0999999, 0, 0, 0)
+
+[node name="track-narrow-straight2" parent="MenuViewportContainer/MenuViewport" unique_id=538826461 instance=ExtResource("4_p1p3w")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0.5772166, 3.7527843, -8.576405)
+
+[node name="track-narrow-looping2" parent="MenuViewportContainer/MenuViewport" unique_id=1194758461 instance=ExtResource("5_f3wak")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 4.519579, 3.7944412, -8.548942)
+metadata/_edit_group_ = true
+
+[node name="Camera3D" type="Camera3D" parent="MenuViewportContainer/MenuViewport" unique_id=1107414755]
+transform = Transform3D(0.9849242, -0.034604464, 0.1694902, 0, 0.9797875, 0.2000412, -0.17298669, -0.19702542, 0.9650164, 0.45, 5.437583, 8.720274)
+fov = 110.5
+
+[node name="CameraLook" type="ColorRect" parent="MenuViewportContainer/MenuViewport/Camera3D" unique_id=1378577004]
+material = SubResource("ShaderMaterial_svvd4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=472876386]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 40
+
+[node name="TitleBlock" type="VBoxContainer" parent="Margin" unique_id=2052147445]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 4
+
+[node name="TitleRow" type="HBoxContainer" parent="Margin/TitleBlock" unique_id=1253854832]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Margin/TitleBlock/TitleRow" unique_id=2070499769]
+layout_mode = 2
+text = "INTRACK"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="TagMargin" type="MarginContainer" parent="Margin/TitleBlock/TitleRow" unique_id=1855796099]
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_top = 14
+
+[node name="Tag" type="Label" parent="Margin/TitleBlock/TitleRow/TagMargin" unique_id=476630434]
+visible = false
+layout_mode = 2
+label_settings = SubResource("LabelSettings_sub")
+
+[node name="MenuButtons" type="VBoxContainer" parent="Margin" unique_id=156441659]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 4
+
+[node name="PlayButton" type="Button" parent="Margin/MenuButtons" unique_id=106594267]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.62)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0.98)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.8)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0.98)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 46
+theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
+text = "PLAY"
+flat = true
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="Margin/MenuButtons" unique_id=1610203041]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0.98)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.8)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0.98)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
+text = "SETTINGS"
+flat = true
+alignment = 0
+
+[node name="LeaderboardButton" type="Button" parent="Margin/MenuButtons" unique_id=1710203042]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0.98)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.8)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0.98)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
+text = "LEADERBOARD"
+flat = true
+alignment = 0
+
+[node name="CreditsButton" type="Button" parent="Margin/MenuButtons" unique_id=1510203040]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0.98)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.8)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0.98)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
+text = "CREDITS"
+flat = true
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="Margin/MenuButtons" unique_id=941060511]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.8)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0.96)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
+text = "QUIT"
+flat = true
+alignment = 0
+
+[node name="ControlsHint" type="Label" parent="Margin" unique_id=881818164]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "WASD DRIVE   /   E OVERDRIVE   /   T AUTO"
+label_settings = SubResource("LabelSettings_hint")

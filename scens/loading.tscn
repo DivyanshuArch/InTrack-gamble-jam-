@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bbc163q6f7l72"]
+
+[ext_resource type="Script" uid="uid://cg1acp2whb66n" path="res://scripts/loading.gd" id="1_load"]
+[ext_resource type="FontFile" uid="uid://bm71i4i3ab1d7" path="res://assets/fonts/NimbusSansNarrow-BoldOblique.otf" id="2_font"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_num"]
+font = ExtResource("2_font")
+font_size = 76
+font_color = Color(1, 1, 1, 0.96)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(2, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub"]
+font = ExtResource("2_font")
+font_size = 20
+font_color = Color(1, 1, 1, 0.55)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_offset = Vector2(1, 2)
+
+[node name="Loading" type="Control" unique_id=849739360]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_load")
+
+[node name="BG" type="ColorRect" parent="." unique_id=499946990]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.07, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=862497388]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 40
+
+[node name="BottomRight" type="VBoxContainer" parent="Margin" unique_id=1084039014]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/separation = 2
+
+[node name="PctGroup" type="HBoxContainer" parent="Margin/BottomRight" unique_id=439571750]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 4
+
+[node name="PctValue" type="Label" parent="Margin/BottomRight/PctGroup" unique_id=1818432295]
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_num")
+
+[node name="PctSymMargin" type="MarginContainer" parent="Margin/BottomRight/PctGroup" unique_id=1442184185]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_top = 12
+
+[node name="PctSym" type="Label" parent="Margin/BottomRight/PctGroup/PctSymMargin" unique_id=785064928]
+layout_mode = 2
+text = "%"
+label_settings = SubResource("LabelSettings_sub")
